@@ -1,0 +1,10 @@
+(()=>{
+'use strict';
+document.documentElement.classList.add('js');
+const toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
+if(toggle&&nav){const close=()=>{toggle.setAttribute('aria-expanded','false');nav.classList.remove('open')};toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';if(open)close();else{toggle.setAttribute('aria-expanded','true');nav.classList.add('open')}});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus()}});window.matchMedia('(max-width: 800px)').addEventListener('change',close)}
+document.querySelectorAll('[data-photo] img').forEach(img=>{const fail=()=>img.closest('[data-photo]').classList.add('failed');img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail()});
+const form=document.getElementById('contact-form'),select=document.getElementById('interes');
+if(form&&select){const interest=new URLSearchParams(location.search).get('interes');if(interest&&Array.from(select.options).some(o=>o.value===interest))select.value=interest;form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const read=k=>String(d.get(k)||'').trim();const name=read('nombre'),message=read('mensaje');if(!name||!message){const field=form.elements[!name?'nombre':'mensaje'];field.focus();field.setCustomValidity('Completa este campo.');field.reportValidity();field.addEventListener('input',()=>field.setCustomValidity(''),{once:true});return}const parts=['Hola, Lili Digital LLC. Me gustaría recibir información.','',`Nombre: ${name}`];if(read('negocio'))parts.push(`Negocio: ${read('negocio')}`);if(read('correo'))parts.push(`Correo: ${read('correo')}`);parts.push(`Servicio de interés: ${read('interes')}`,'',`Mensaje: ${message}`);location.href='https://wa.me/584120344301?text='+encodeURIComponent(parts.join('\n'))})}
+
+})();
